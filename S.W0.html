@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>4-Part Navigation with Separate Screens</title>
+  <meta charset="UTF-8">
+  <title>guid video</title>
+  <style>
+    :root{--accent:#2563eb;--muted:#f3f4f6}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    .app{display:flex;flex-direction:column;height:100vh}
+
+    .topbar{display:flex;height:64px;background:var(--muted);box-shadow:0 1px 4px rgba(0,0,0,0.06);
+        flex-shrink:0; }
+    .tab{flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-weight:600;transition:background .2s,color .2s}
+    .tab:not(:last-child){border-right:1px solid rgba(0,0,0,0.04)}
+    .tab:active{transform:translateY(1px)}
+    .tab:hover{filter:brightness(.98)}
+    .tab.active{background:linear-gradient(90deg,var(--accent),#60a5fa);color:white}
+
+    .content{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;background:#f9fafb}
+    .screen{width:100%;max-width:980px;height:100%;display:none;align-items:center;justify-content:center;box-sizing:border-box;padding:24px}
+    .screen.show{display:flex}
+
+    .box{background:rgb(233, 233, 233);border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,0.05);padding:24px;max-width:600px;width:100%;text-align:center}
+    .box h2{margin-top:0;font-size:1.5rem;color:#1e3a8a}
+    .box p{color:#374151;margin-top:12px;line-height:1.6}
+
+    .hint{position:fixed;right:12px;bottom:12px;padding:8px 12px;border-radius:999px;background:#ffffff;border:1px solid rgba(0,0,0,0.06);box-shadow:0 6px 18px rgba(2,6,23,0.06);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar" role="tablist" aria-label="상단 네비게이션">
+      <div class="tab" data-index="1" role="tab" aria-selected="false">메인화면</div>
+      <div class="tab" data-index="2" role="tab" aria-selected="false">음성 명령</div>
+      <div class="tab" data-index="3" role="tab" aria-selected="false">실행 예시</div>
+      <div class="tab" data-index="4" role="tab" aria-selected="false">추가 화면</div>
+    </div>
+
+    <main class="content">
+      <section id="screen1" class="screen show" aria-hidden="false">
+        <div class="box">
+          <h2>음성 인식 프로그램 가이드</h2>
+          <p>------------------------------------------------------------------------------------------</p>
+          <p style="text-align: left;">-음성인식 실행 버튼 클릭 및 단축키를 누르고 말하면 작동하는 프로그램입니다.</p>
+          <p style="text-align: left;">-사용 가능한 명령 설명은 '음성 명령'구역에서 확인 가능합니다.</p>
+          <p style="text-align: left;">-사용 예시 확인과 실행 영상 시청을 원하신다면 '실행 예시'구역에서 확인 가능합니다.</p>
+          <p>-</p>
+        </div>
+      </section>
+
+      <section id="screen2" class="screen" aria-hidden="true">
+        <div class="box">
+          <h2>음성 명령</h2>
+          <p>------------------------------------------------------------------------------------------</p>
+          <p>1. 아래 단어들을 할 경우 해당 웹사이트 또는 기능이 실행됩니다.</p>
+          <p>------------------------------------------------------------------------------------------</p>
+          <br>
+          <p>유튜브</p>
+          <p>네이버</p>
+          <p>구글</p>
+          <br>
+          <p>------------------------------------------------------------------------------------------</p>
+          <p>2. 위 단어들은 다른 단어들과 조합하여 해당 웹사이트에서 검색이 가능합니다.</p>
+          <p>------------------------------------------------------------------------------------------</p>
+          <br>
+          <p>(유튜브, 네이버, 구글) + (검색하고자 하는 검색어)</p>
+          <br>
+          <p>------------------------------------------------------------------------------------------</p>
+          <p>3. 간단한 기본적인 사칙연산의 경우 해당 프로그램에서 계산이 가능합니다.</p>
+          <p>------------------------------------------------------------------------------------------</p>
+          <br>
+          <p>(계산기) + (계산식)</p>
+          <p style="color:#2563eb;">예시 = > '계산기 삼 더하기 삼'</p>
+          <p style="color:red;">*주의: 계산기 기능을 사용할 때 계산식만 말할 경우 <br>정상작동하지 않을 수 있습니다.(앞에 '계산기'라는 말을 붙일 것)</p>
+          <br>
+          <p>------------------------------------------------------------------------------------------</p>
+          <p>4. 클릭, 우클릭 등을 마우스포인터 위치에서 실행 할 수 있고 <br>뒤로가기 등의 기능 또한 수행할 수 있습니다.</p>
+          <p>------------------------------------------------------------------------------------------</p>
+          <br>
+          <p>[--]</p>
+          <br>
+          <p>------------------------------------------------------------------------------------------</p>
+          <p>5. '종료'라고 말하면 프로그램이 종료됩니다.</p>
+          <p>------------------------------------------------------------------------------------------</p>
+          <br>
+          <p>종료</p>
+          <br>
+        </div>
+      </section>
+
+      <section id="screen3" class="screen" aria-hidden="true">
+        <div class="box" style="max-width:700px;">
+          <h2>사용 예시 및 영상 자료</h2>
+          <video controls width="640" height="360">
+            <source src="video1.mp4" type="video/mp4">
+          </video>
+          <p style="margin-top:16px; text-align:left;">
+            영상에서 나온 기능
+            <br>-유튜브
+            <br>-구글 + (날씨)
+            <br>-클릭
+            <br>-유튜브 + (강아지)
+            <br>-유튜브 + (고양이)
+            <br>-뒤로가기
+            <br>-종료
+          </p>
+        </div>
+      </section>
+
+      <section id="screen4" class="screen" aria-hidden="true">
+        <div class="box">
+          <h2>추가 화면</h2>
+          <p>더 추가하고싶으시거나 프로그램 관련 내용으로 채우는 화면</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="hint">탭: 클릭 또는 키보드 ← → 로 이동 가능</div>
+
+  <script>
+    (function(){
+      const tabs = Array.from(document.querySelectorAll('.tab'))
+      const screens = {
+        1: document.getElementById('screen1'),
+        2: document.getElementById('screen2'),
+        3: document.getElementById('screen3'),
+        4: document.getElementById('screen4')
+      }
+
+      function setActiveTab(index){
+        tabs.forEach(t=>{
+          const i = t.getAttribute('data-index')
+          const active = String(i) === String(index)
+          t.classList.toggle('active', active)
+          t.setAttribute('aria-selected', active ? 'true' : 'false')
+        })
+
+        Object.values(screens).forEach(el=>{
+          el.classList.remove('show')
+          el.setAttribute('aria-hidden','true')
+        })
+
+        const current = screens[index]
+        if(current){
+          current.classList.add('show')
+          current.setAttribute('aria-hidden','false')
+        }
+      }
+
+      function handleClick(e){
+        const idx = e.currentTarget.getAttribute('data-index')
+        setActiveTab(idx)
+      }
+
+      tabs.forEach(t=>t.addEventListener('click', handleClick))
+
+      // 기본 활성 탭 설정
+      setActiveTab('1')
+
+      // 키보드 네비게이션
+      let focused = 1
+      document.addEventListener('keydown', (ev)=>{
+        if (ev.key === 'ArrowRight'){
+          focused = focused < 4 ? focused + 1 : 1
+          setActiveTab(String(focused))
+        }
+        if (ev.key === 'ArrowLeft'){
+          focused = focused > 1 ? focused - 1 : 4
+          setActiveTab(String(focused))
+        }
+      })
+
+      tabs.forEach(t=>t.setAttribute('tabindex','0'))
+    })()
+  </script>
+</body>
+</html>
